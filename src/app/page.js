@@ -12,9 +12,10 @@ import Contatos from "@/sections/contatos";
   const [lang,setLang] = useState('pt')
   return(
     <>
-    <BostaoIdioma onToggle={setLang}/>
+    <BostaoIdioma onToggle={setLang} initialState={lang}/>
 
     <Inicio lang={lang}/>
+    
     <Sobre lang={lang}/>
 
     <Projetos lang={lang}>

@@ -4,8 +4,8 @@ import * as motion from "motion/react-client"
 import styles from '../styles/components.module.css'
 
 
-export function BostaoIdioma({ onToggle }) {
-  const [isOn, setIsOn] = useState(true);
+export function BostaoIdioma({ onToggle, initialState }) {
+  const [isOn, setIsOn] = useState(initialState);
 
   const toggleSwitch = () => setIsOn(!isOn);
 

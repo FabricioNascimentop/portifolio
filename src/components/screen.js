@@ -26,7 +26,7 @@ function ChooseOS({ onToggle, lang }) {
   const router = useRouter()
 
   const handleSelect = (rote) => {
-    router.push(`/${rote}`);
+    router.push(`/${rote}?lang=${lang}`);
   };
 
   return (

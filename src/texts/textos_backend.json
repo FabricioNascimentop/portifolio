@@ -1,0 +1,84 @@
+{
+  "projetos": {
+    "pt": {
+      "Python": {
+        "Crud com manipulação básica de arquivos": {
+          "desc": "No projeto AutoCar usei as tecnologias descritas abaixo para criar rotas que permitem inserir, apagar, modificar e ler dados de carros fictícios à venda. No servidor, diretórios são criados com base no ID do carro para tratar erros, salvar, atualizar e excluir imagens automaticamente.",
+          "stack": ["Python", "Flask", "Flask-SQLAlchemy", "MySQL", "Requisições HTTP", "pathlib"]
+        },
+        "Habilidades em Login": {
+          "desc": "Sistema de login com opções de login social (Facebook, Google), criação de conta própria, recuperação via código por e-mail, troca de e-mail e senha criptografada.",
+          "stack": ["Flask", "WTForms", "JTW tokens", "Facebook e Google API", "Hash de segurança"]
+        },
+        "Bot de Telegram simulando restaurante": {
+          "desc": "Bot que envia alertas personalizados para o Telegram com base em eventos ou dados obtidos de APIs.",
+          "stack": ["Python", "python-telegram-bot", "APIs públicas", "JSON", "Webhook"]
+        },
+        "WebSocket com algo interativo": {
+          "desc": "Uma API moderna com suporte a autenticação JWT, rotas protegidas e testes automatizados. Inclui experimentos com WebSocket e jogos.",
+          "stack": ["Python", "Flask", "JWT", "PostgreSQL", "pytest"]
+        }
+      },
+      "Javascript": {
+        "Autenticação com tokens JWT": {
+          "desc": "Sistema de login completo com autenticação via tokens JWT e proteção de rotas sensíveis.",
+          "stack": ["JavaScript", "Node.js", "Express", "JWT", "bcrypt", "MongoDB"]
+        },
+        "Sistema de upload de arquivos": {
+          "desc": "Aplicativo que permite o upload de imagens e arquivos com validações e suporte a armazenamento local ou em nuvem.",
+          "stack": ["JavaScript", "Express", "Multer", "Cloudinary", "Node.js"]
+        },
+        "Notificador de eventos com WebSocket": {
+          "desc": "Serviço de envio de notificações em tempo real usando WebSocket para manter os clientes atualizados instantaneamente.",
+          "stack": ["JavaScript", "Node.js", "Socket.IO", "Express", "HTML/CSS"]
+        },
+        "Dashboard interativo com ECharts": {
+          "desc": "Painel web dinâmico com gráficos interativos alimentados por dados de uma API backend.",
+          "stack": ["JavaScript", "Node.js", "Express", "ECharts", "Axios", "HTML/CSS"]
+        }
+      }
+    },
+    "en": {
+      "Python": {
+        "CRUD with basic file handling": {
+          "desc": "In the AutoCar project, I used the technologies below to create routes to insert, delete, modify, and read data of fictional cars for sale. On the server, directories are created based on car ID to handle errors, and automatically save, update, or delete related images.",
+          "stack": ["Python", "Flask", "Flask-SQLAlchemy", "MySQL", "HTTP Requests", "pathlib"]
+        },
+        "Login System Skills": {
+          "desc": "Login system with options for Facebook/Google login, custom account creation, password/email recovery with code, and encrypted password storage.",
+          "stack": ["Flask", "WTForms", "JWT tokens", "Facebook and Google API", "Security Hash"]
+        },
+        "Telegram Bot simulating restaurant": {
+          "desc": "Bot that sends customized alerts to Telegram based on events or data fetched from APIs.",
+          "stack": ["Python", "python-telegram-bot", "Public APIs", "JSON", "Webhook"]
+        },
+        "Something with WebSocket, maybe a game": {
+          "desc": "A modern API with JWT authentication, protected routes, and automated testing. Includes experimental WebSocket features or games.",
+          "stack": ["Python", "Flask", "JWT", "PostgreSQL", "pytest"]
+        }
+      },
+      "Javascript": {
+        "JWT-based Authentication": {
+          "desc": "Complete login system with JWT-based authentication and secure route protection.",
+          "stack": ["JavaScript", "Node.js", "Express", "JWT", "bcrypt", "MongoDB"]
+        },
+        "File Upload System": {
+          "desc": "App that enables image and file uploads with type validation and local/cloud storage.",
+          "stack": ["JavaScript", "Express", "Multer", "Cloudinary", "Node.js"]
+        },
+        "Event Notifier with WebSocket": {
+          "desc": "Service that sends real-time notifications to connected clients via WebSocket.",
+          "stack": ["JavaScript", "Node.js", "Socket.IO", "Express", "HTML/CSS"]
+        },
+        "Interactive Dashboard with ECharts": {
+          "desc": "Dynamic web dashboard featuring interactive charts powered by backend API data.",
+          "stack": ["JavaScript", "Node.js", "Express", "ECharts", "Axios", "HTML/CSS"]
+        }
+      }
+    }
+  },
+  "geral":{
+    "pt":["Pastas","voltar para a página inicial","Tecnologias usadas:","Selecione um projeto para visualizar detalhes"],
+    "en":["Folders","go back to the home page","Technologies used:","Select a project to view details"]
+  }
+}

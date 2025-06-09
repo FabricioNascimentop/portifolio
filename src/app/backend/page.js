@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {Undo2} from "lucide-react"
 
 import '../../styles/backend.css'
+import { BostaoIdioma } from '@/components/botoes';
 
 const files = {
   Python: {
@@ -47,6 +48,7 @@ const files = {
 export default function Backend(){
     const router = useRouter()
 
+    const [lang, setLang] = useState()
     const [selectedLang, setSelectedLang] = useState(null);
     const [selectedProject, setSelectedProject] = useState(null);
   
@@ -55,6 +57,7 @@ export default function Backend(){
 
 
   return (
+    <>
     <div className="explorer-window">
       <div className="explorer-header">
         <span className="explorer-title">Explorer</span>
@@ -145,5 +148,7 @@ export default function Backend(){
       </div>
     
     </div>
+    <BostaoIdioma/>
+    </>
   )
 }
