@@ -5,7 +5,8 @@ import styles from '../styles/components.module.css'
 
 
 export function BostaoIdioma({ onToggle, initialState }) {
-  const [isOn, setIsOn] = useState(initialState);
+  let state = initialState === 'en' ? 0 : initialState === 'pt' ? 1 : null;
+  const [isOn, setIsOn] = useState(state);
 
   const toggleSwitch = () => setIsOn(!isOn);
 

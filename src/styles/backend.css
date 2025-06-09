@@ -238,6 +238,7 @@ body.backendBody{
 .viewer p {
     line-height: 1.6;
     color: var(--text-light);
+    width: 480px;
 }
 
 .viewer h4 {

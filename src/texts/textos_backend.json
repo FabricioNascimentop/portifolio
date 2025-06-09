@@ -78,7 +78,7 @@
     }
   },
   "geral":{
-    "pt":["Pastas","voltar para a página inicial","Tecnologias usadas:","Selecione um projeto para visualizar detalhes"],
-    "en":["Folders","go back to the home page","Technologies used:","Select a project to view details"]
+    "pt":{"sla":"Selecione a pasta desejada", "sla2":"Meus projetos e habilidades"},
+    "en":{"sla":"Select the desired folder","sla2":"My projects and skills"}
   }
 }
