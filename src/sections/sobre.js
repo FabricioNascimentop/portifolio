@@ -1,6 +1,6 @@
 "use client"
 import '../styles/sobre.css'
-import textos from '../textos.json'
+import textos from '../texts/textos.json'
 import { Computador } from '@/components/computador';
 
 export default function Sobre({lang}){

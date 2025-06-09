@@ -1,6 +1,9 @@
 "use client";
 import { Folder, FolderTree, FileCode  } from 'lucide-react';
 import { useState } from 'react';
+import { useRouter } from "next/navigation";
+import {Undo2} from "lucide-react"
+
 import '../../styles/backend.css'
 
 const files = {
@@ -23,10 +26,6 @@ const files = {
     },
   },
   Javascript: {
-    "API RESTful com Express": {
-      desc: "Uma API robusta com Express.js, roteamento modular e middlewares personalizados.",
-      stack: ['JavaScript', 'Node.js', 'Express', 'MongoDB', 'Postman'],
-    },
     "Autenticação com tokens JWT": {
       desc: "Sistema completo de login com autenticação baseada em tokens JWT e proteção de rotas.",
       stack: ['JavaScript', 'Node.js', 'Express', 'JWT', 'bcrypt', 'MongoDB'],
@@ -39,14 +38,6 @@ const files = {
       desc: "Serviço que envia notificações em tempo real para clientes conectados via WebSocket.",
       stack: ['JavaScript', 'Node.js', 'Socket.IO', 'Express', 'HTML/CSS'],
     },
-    "Bot do Discord para moderação": {
-      desc: "Bot de moderação automatizada com comandos personalizados para servidores Discord.",
-      stack: ['JavaScript', 'Discord.js', 'Node.js', 'dotenv'],
-    },
-    "Scraper com Puppeteer": {
-      desc: "Automação de navegação em sites para extração de dados estruturados de páginas dinâmicas.",
-      stack: ['JavaScript', 'Node.js', 'Puppeteer', 'Cheerio', 'fs'],
-    },
     "Dashboard interativo com ECharts": {
       desc: "Painel web com gráficos interativos de dados consumidos de uma API backend.",
       stack: ['JavaScript', 'Node.js', 'Express', 'ECharts', 'Axios', 'HTML/CSS'],
@@ -54,6 +45,8 @@ const files = {
   },
 };
 export default function Backend(){
+    const router = useRouter()
+
     const [selectedLang, setSelectedLang] = useState(null);
     const [selectedProject, setSelectedProject] = useState(null);
   
@@ -123,7 +116,10 @@ export default function Backend(){
                   ))
                 )}
             </div>
-
+            <div onClick={() => (router.push('/'))} className='back-button'>
+              <Undo2/>
+              voltar para a página inicial
+            </div>
           </div>
 
           {/* Viewer */}

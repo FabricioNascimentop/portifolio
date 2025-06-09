@@ -1,159 +1,305 @@
-body.backendBody{
-  overflow: hidden;
-  margin: 0px;
-}
-.explorer-window {
-    border: 1px solid #a0a0a0;
-    border-radius: 4px;
-    background-color: white;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    width: calc(100% - 2px);
+/* --- Variáveis CSS --- */
+:root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f0f0f0;
+    --text-color: #333333;
+    --text-light: #666666;
+    --border-color: #cccccc;
+    --highlight-color: #007acc;
+    --highlight-hover: #e6f2fa;
+    --folder-icon-color: #555555;
+    --file-icon-color: #3f7b3f;
+    --error-color: #d9534f;
+    --padding-base: 15px;
+    --border-radius-base: 5px;
 }
 
+body.backendBody{
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-color);
+}
+
+.explorer-window {
+    background-color: var(--bg-primary);
+    border-radius: var(--border-radius-base);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 600px;
+    border: 1px solid var(--border-color);
+}
+
+/* --- Cabeçalho do Explorador --- */
 .explorer-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: linear-gradient(to right, #dcdcdc, #f0f0f0);
-  padding: 4px 8px;
-  border-bottom: 1px solid #b0b0b0;
+    background-color: var(--bg-secondary);
+    padding: 8px var(--padding-base);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .explorer-title {
-  font-weight: bold;
-  font-size: 14px;
-  color: #333;
+    font-weight: 500;
+    font-size: 0.9em;
+    color: var(--text-light);
 }
 
 .close-btn {
-  background: none;
-  border: none;
-  font-size: 32px;
-  font-weight: bold;
-  color: #333;
-  cursor: pointer;
-  width: 50px;
-  padding: 5px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 0 5px;
+    transition: color 0.2s ease;
+    line-height: 1;
 }
 
 .close-btn:hover {
-  color: white;
-  background-color: red;
-  border-radius: 2px;
+    color: var(--error-color);
 }
 
+/* --- Conteúdo Principal do Explorador (Grid de 3 Colunas) --- */
 .explorer-content {
-  height: 100%;
+    display: flex;
+    flex-grow: 1;
+    overflow: hidden;
 }
 
 .backendos-container {
     display: flex;
-    height: 800px;
-    width: 100%;
-    font-family: 'Courier New', monospace;
-    background-color: white;
-    position: relative;
-    z-index: 5;
-    top: 0px;
-    margin: auto;
+    flex-grow: 1;
 }
-.active{
-  display: flex;
-}
+
+/* --- Sidebar de Navegação --- */
 .sidebar {
-  width: 200px;
-  background-color: #f5f5f5;
-  padding: 16px;
-  border-right: 1px solid #ddd;
+    background-color: var(--bg-primary);
+    width: 220px;
+    border-right: 1px solid var(--border-color);
+    padding: var(--padding-base) 0;
+    flex-shrink: 0;
+    overflow-y: auto;
 }
 
 .sidebar h2 {
-  margin-bottom: 12px;
-  font-size: 18px;
+    font-size: 1.1em;
+    color: var(--text-light);
+    padding: 0 var(--padding-base);
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
 }
 
 .nav-section button {
-  background: none;
-    border: none;
-    margin-bottom: 8px;
-    font-size: 16px;
-    cursor: pointer;
-    color: #333;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    gap: 5px;
-    margin-left: 25px;
+    width: 100%;
+    padding: 10px var(--padding-base);
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1em;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    gap: 10px;
 }
-.nav-section button.foldinho{
-    margin-left: 0px;
-}
+
 .nav-section button:hover {
-  transform: scale(1.175);
-  transition: 200ms;
+    background-color: var(--highlight-hover);
+    color: var(--highlight-color);
 }
 
+.nav-section button svg {
+    color: var(--folder-icon-color) !important;
+    transition: color 0.2s ease;
+}
+
+.nav-section button:hover svg {
+    color: var(--highlight-color) !important;
+}
+
+.foldinho {
+    font-weight: 500;
+}
+
+/* --- Seção do Explorador (Pastas e Arquivos) --- */
 .explorer {
-  width: 50%;
-  padding: 24px;
-  border-right: 1px solid #ddd;
+    flex-grow: 2;
+    padding: var(--padding-base);
+    background-color: var(--bg-secondary);
+    overflow-y: auto;
+    border-right: 1px solid var(--border-color);
 }
 
-.title {
-  font-size: 28px;
-  margin-bottom: 20px;
-  text-align: center;
+.explorer .title {
+    font-size: 1.5em;
+    color: var(--text-color);
+    margin-top: 0;
+    margin-bottom: 5px;
 }
 
-.folder-grid {
-  display: block;
+.explorer h3 {
+    font-size: 1em;
+    color: var(--text-light);
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.folder-grid { /* Nome mantido por compatibilidade, mas agora age como lista */
+    display: flex;
+    flex-direction: column;
+    gap: 5px; /* Espaçamento menor para itens de lista */
 }
 
 .folder {
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-  height: 75px;
+    background-color: var(--bg-primary);
+    border-radius: var(--border-radius-base);
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    border: 1px solid var(--border-color);
+    gap: 10px;
+    text-align: left;
 }
 
 .folder:hover {
-  transform: scale(1.02);
-  background-color: rgba(119, 119, 119, 0.125);
-  border-radius: 3px;
+    background-color: var(--highlight-hover);
+    border-color: var(--highlight-color);
 }
 
-.folder span {
-  margin-top: -4px;
-  font-size: 24px;
-  font-family: Georgia, 'Times New Roman', Times, serif;
+.folder svg {
+    flex-shrink: 0; /* Impede que o ícone encolha */
+    color: var(--folder-icon-color);
 }
-.folder_text{
+
+.folder:hover svg {
+    color: var(--highlight-color);
+}
+
+.folder .lucide-file-code {
+    color: var(--file-icon-color);
+}
+
+.folder:hover .lucide-file-code {
+    color: var(--highlight-color);
+}
+
+.folder_text {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    flex-grow: 1; /* Permite que o texto ocupe o espaço restante */
 }
-.folder_text > span.stack{
-    font-size: 11px;
-    margin: 0px;
+
+.folder_text span {
+    font-size: 0.95em;
+    font-weight: 500;
+    color: var(--text-color);
+    word-break: break-word;
 }
+
+.folder_text .stack {
+    font-size: 0.75em;
+    color: var(--text-light);
+    margin-top: 2px;
+    word-break: break-word;
+}
+
+
+
+/* --- Seção do Visualizador de Detalhes --- */
 .viewer {
-  flex-grow: 1;
-  padding: 24px;
-  width: 35%;
+    flex-grow: 1;
+    padding: var(--padding-base);
+    background-color: var(--bg-secondary);
+    overflow-y: auto;
+    max-width: 40%;
+}
+
+.viewer h3 {
+    font-size: 1.4em;
+    color: var(--highlight-color);
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.viewer p {
+    line-height: 1.6;
+    color: var(--text-light);
+}
+
+.viewer h4 {
+    font-size: 1.1em;
+    color: var(--text-color);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.stack-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.stack-item {
+    background-color: var(--highlight-color);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 0.85em;
+    white-space: nowrap;
 }
 
 .placeholder {
-  color: #777;
-  font-size: 18px;
+    color: var(--text-light);
+    text-align: center;
+    margin-top: 50px;
+}
+.back-button {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    margin-top: 20px; 
+    padding: 8px 15px; 
+    background-color: var(--highlight-color); 
+    color: white;
+    border-radius: var(--border-radius-base);
+    font-size: 1.1em; 
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    width: fit-content; 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); 
 }
 
-.code {
-  background-color: #111;
-  color: #a1f0a1;
-  padding: 16px;
-  border-radius: 8px;
-  white-space: pre-wrap;
-  height: 100%;
-  overflow-y: auto;
+.back-button:hover {
+    background-color: var(--highlight-hover); 
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); 
+    color: #222;
+}
+
+.back-button svg {
+    font-size: 1.3em; 
+    color: white; 
+    transition: color 0.3s ease;
+}
+
+.back-button:hover svg {
+    color: var(--text-color); 
 }

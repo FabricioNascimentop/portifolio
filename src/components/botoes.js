@@ -4,48 +4,33 @@ import * as motion from "motion/react-client"
 import styles from '../styles/components.module.css'
 
 
-export function BostaoIdioma({onToggle}) {
-    const [isOn, setIsOn] = useState(true)
-    const toggleSwitch = () => setIsOn(!isOn)
-    return (
-        <div className={styles.btnLang} onClick={() => {
-            onToggle(prev => prev === 'pt' ? 'en' : 'pt');
-        }}>
-        <p>Português</p>
-        <button
-            style={{
-                ...container,
-                justifyContent: "flex-" + (isOn ? "start" : "end"),
-            }}
-            onClick={toggleSwitch}
-        >
-            <motion.div
-                style={{
-                    width: 40,
-                    height: 40,
-                    backgroundImage: isOn ? "url(/Brasil.png)" : "url('/eua.png')",
-                }}
-                layout
-                transition={{
-                    type: "spring",
-                    visualDuration: 0.4,
-                    bounce: 0.2,
-                }}
-            />
-        </button>
-        <p>Inglês</p>
-        </div>
-    )
-}
-const container = {
-    width: 150,
-    height: 50,
-    backgroundColor: "var(--hue-3-transparent)",
-    borderRadius: 5,
-    cursor: "pointer",
-    display: "flex",
-    padding: 10,
-    alignItems: 'center'
+export function BostaoIdioma({ onToggle }) {
+  const [isOn, setIsOn] = useState(true);
+
+  const toggleSwitch = () => setIsOn(!isOn);
+
+  return (
+    <div className={styles.btnLang} onClick={() => {
+      onToggle(prev => prev === 'pt' ? 'en' : 'pt');
+    }}>
+      <p>Português</p>
+      <button className={`${styles.langToggle} ${isOn ? styles.left : styles.right}`} onClick={toggleSwitch}>
+        <motion.div
+          className={styles.langIcon}
+          style={{
+            backgroundImage: `url(${isOn ? "/Brasil.png" : "/eua.png"})`
+          }}
+          layout
+          transition={{
+            type: "spring",
+            visualDuration: 0.4,
+            bounce: 0.2,
+          }}
+        />
+      </button>
+      <p>Inglês</p>
+    </div>
+  );
 }
 export function BostaoLigar({item, setItem}){
     const [isOn, setIsOn] = useState(false);

@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
-import Screen from './pc/screen';
+import Screen from './screen';
 
 export const LoadingSvg = () => {
   const [visible, setVisible] = useState(true);

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Screen from "./pc/screen";
+import Screen from "./screen";
 import { BostaoLigar } from "./botoes";
 
 

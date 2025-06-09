@@ -1,6 +1,6 @@
 import Aside from "@/components/aside";
 import imagem from '../../public/fabricio.png'
-import textos from '../textos.json'
+import textos from '../texts/textos.json'
 
 import '../styles/inicio.css'
 

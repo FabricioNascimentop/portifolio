@@ -1,3 +1,173 @@
+/* Importações de fontes (se necessário e não estiver já no seu CSS global) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Open+Sans&family=Poppins:wght@400;500;600&display=swap');
+
 body.frontendBody{
-    overflow: hidden;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden; 
 }
+
+.frontend-container {
+  display: flex;
+  flex-direction: row-reverse; 
+  align-items: center; 
+  min-height: 100vh; 
+  padding: 20px;
+  background-color: #0d0d1a; 
+  gap: 30px; 
+}
+
+.displayFrontend {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.05); 
+  backdrop-filter: blur(20px) saturate(180%); 
+  -webkit-backdrop-filter: blur(20px) saturate(180%); 
+  border: 1px solid rgba(255, 255, 255, 0.1); 
+  border-radius: 18px; 
+  padding: 35px 30px; 
+  text-align: center;
+  max-width: 450px; 
+  width: 90%; 
+  box-shadow: 0 12px 45px 0 rgba(0, 0, 0, 0.45); 
+  overflow: hidden;
+  transition: all 0.4s ease-in-out; 
+  z-index: 10; 
+}
+
+
+.displayFrontend:hover {
+  transform: translateY(-8px) scale(1.02); 
+  box-shadow: 0 20px 60px 0 rgba(0, 0, 0, 0.6); 
+}
+
+.displayFrontend h2 {
+  color: #e0b0ff;
+  margin-bottom: 20px; 
+  font-size: 2.5em; 
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+  text-shadow: 0 0 15px rgba(224, 176, 255, 0.6), 0 0 5px rgba(224, 176, 255, 0.3); 
+}
+
+.displayFrontend .skills-list {
+  text-align: left; 
+  padding: 0 15px; 
+}
+
+.displayFrontend .skills-list p {
+  font-size: 1.1em;
+  line-height: 1.8;
+  font-family: 'Open Sans', sans-serif;
+  color: #d8d8d8; 
+  margin-bottom: 12px; 
+  position: relative;
+  padding-left: 25px; 
+}
+
+.displayFrontend .skills-list p::before {
+  content: '•'; 
+  color: #a000ff; 
+  font-size: 1.3em;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.displayFrontend::before {
+  content: '';
+  position: absolute;
+  top: 10px; 
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border-radius: inherit;
+  border: 1px solid rgba(224, 176, 255, 0.25); 
+  background: linear-gradient(45deg, rgba(224, 176, 255, 0.08), transparent 70%); 
+  z-index: -1;
+  opacity: 0.8; 
+  transition: opacity 0.4s ease-in-out;
+}
+
+.displayFrontend:hover::before {
+  opacity: 1; 
+}
+
+
+.setinhas {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 225px; 
+  margin-top: 30px; 
+  z-index: 2; 
+  position: absolute;
+  top: 475px;
+  left: 75px;
+}
+
+.setinhas .esq,
+.setinhas .dir,
+.setinhas .meio { 
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px; 
+  padding: 12px 18px; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  font-family: 'Poppins', sans-serif;
+  font-size: 1em;
+  color: #f0f0f0;
+}
+
+.setinhas .esq:hover,
+.setinhas .dir:hover,
+.setinhas .meio:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-3px) scale(1.05); 
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  border-color: rgba(224, 176, 255, 0.3);
+}
+.setinhas .meio {
+  flex-direction: column; 
+  padding: 15px 20px;
+  background-color: rgba(160, 0, 255, 0.15); 
+  border: 1px solid rgba(224, 176, 255, 0.4); 
+  color: #fff; 
+  font-weight: 500;
+  text-transform: uppercase; 
+  gap: 5px; 
+}
+
+.setinhas .meio:hover {
+  background-color: rgba(160, 0, 255, 0.25); 
+  transform: translateY(-5px) scale(1.08); 
+  box-shadow: 0 10px 30px rgba(160, 0, 255, 0.4); 
+}
+
+.arrow-icon {
+  color: #e0b0ff;
+  font-size: 2.5em; 
+  stroke-width: 1.5;
+  transition: color 0.3s ease-in-out;
+}
+
+.setinhas .esq:hover .arrow-icon,
+.setinhas .dir:hover .arrow-icon {
+  color: #fff; 
+}
+
+
+canvas {
+  border-radius: 18px; 
+  box-shadow: 0 12px 45px 0 rgba(0, 0, 0, 0.45); 
+  margin-top: 30px; 
+}
+
+

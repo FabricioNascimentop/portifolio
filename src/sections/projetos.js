@@ -1,108 +1,93 @@
-import textos from '../textos.json'
-import React from 'react';
-import '../styles/projetos.css'
-import textos_projetos from '../textos_projetos.json'
+import textos from '../texts/textos.json'
+import React, { act, useEffect, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
+
+import '../styles/projetos.css'
 
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
-import { Pagination, Navigation } from 'swiper/modules';
+import { Navigation } from 'swiper/modules';
+import { AutoCarCard, AutoCarView } from '@/components/projetosViews/autocar';
+
+import {CircleX} from 'lucide-react'
+
+
+const pages = ['/', 'contatos', 'carros', '/carros/Nissan%20Altima?id=1', '/editar/Nissan Altima?id=1', 'adicionar carro'];
 
 export default function Projetos({ lang, children }) {
+  const [activeId, setActiveId] = useState(null);
+
+  const childrenWithProps = React.Children.map(children, (child, index) => {
+    if (!React.isValidElement(child)) return child;
+
+    return React.cloneElement(child, {
+      lang,
+      id: index, // pode ser slug ou outro identificador único
+      activeId,
+      setActiveId,
+    });
+  });
+
   return (
-      <>
-          <h2>{textos[lang].nav[2]}</h2>
-          <section className='projetos'>
-          {children}
-          </section>
-      </>
+    <>
+      <h2>{textos[lang].nav[2]}</h2>
+      <section className='projetos'>
+        <div className='CardProjectContainer'>
+          {childrenWithProps}
+        </div>
+      </section>
+    </>
   );
 }
 
-export function AutoCar(){
+
+
+
+
+export function AutoCar({ lang, id, activeId, setActiveId }) {
+  if (activeId !== null && activeId !== id) return null;
+
   const pagination = {
     clickable: true,
-    renderBullet: function (index, className) {
-      return '<span class="' + className + '">' + (index + 1) + '</span>';
-    },
+    renderBullet: (index, className) =>
+      `<span class="${className}">${index + 1}</span>`,
   };
-  return(
-    <div className='AutoCar'>
-      <h3>AutoCar</h3>
-      <Swiper
-        pagination={pagination}
-        navigation={true}
-        modules={[Navigation]}
-        className="mySwiper"
-      >
-              <SwiperSlide>
-                <AutoCarView page='/'/>
-             </SwiperSlide>
-              <SwiperSlide>
-                <AutoCarView page='contatos'/>
-             </SwiperSlide>
-              <SwiperSlide>
-                <AutoCarView page='carros'/>
-             </SwiperSlide>
-              <SwiperSlide>
-                <AutoCarView page='/carros/Nissan%20Altima?id=1'/>
-             </SwiperSlide>
-              <SwiperSlide>
-                <AutoCarView page='/editar/Nissan Altima?id=1'/>
-             </SwiperSlide>
-              <SwiperSlide>
-                <AutoCarView page='adicionar carro'/>
-             </SwiperSlide>
 
-      </Swiper>
-      
+  const handleClick = () => setActiveId(id);
+  const handleClose = () => setActiveId(null); // opcional: botão de "voltar"
 
-    </div>
-  )
-}
-function AutoCarView({page}){
-  const src = `https://autocar-zojn.onrender.com/${page}`
-  let sic
-  if(page == '/'){
-    sic = 'home'
-  }
-  else if(page == '/carros/Nissan%20Altima?id=1'){
-    sic = 'detalhes carro exemplo'
-  }
-  else if(page == '/editar/Nissan Altima?id=1'){
-    sic = 'editar carro exemplo'
-  }
-  else{
-    sic = page
-  }
-  return(
-        <div className='sliderViewer'>
-
-          <div className='container-iframe'>
-            <iframe id='contentFrame' src={src}/>
+  return (
+    <>
+      {activeId === id ? (
+        <div className='AutoCar'>
+          <div onClick={handleClose} className='fechar'>
+            <CircleX />
           </div>
-
-          <div className='container-project-ego'>
-              <div>
-                <h2>{sic}</h2>
-            <div>
-              <p>{textos_projetos['autocar'].pt[sic].i1}</p>
-            </div>
-              </div>
-            <div>
-              <h2 style={{textAlign:'left'}}>Descrição:</h2>
-              <h3>{textos_projetos['autocar'].pt[sic].i2}</h3>
-            </div>
-            <div>
-              <p>{textos_projetos['autocar'].pt[sic].i3}</p>
-              <br/>
-              <p>para melhor visualização do projeto completo clique <a href='https://autocar-zojn.onrender.com/login recrutador' target='_blank'>aqui</a></p>
-            </div>
-          </div>
-
+          <h3>AutoCar</h3>
+          <Swiper
+            pagination={pagination}
+            navigation={true}
+            modules={[Navigation]}
+            className='mySwiper'
+          >
+            {pages.map((page, idx) => (
+              <SwiperSlide key={idx}>
+                <AutoCarView page={page} lang={lang} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
-  )
+      ) : (
+        <AutoCarCard
+          onClick={handleClick}
+          lang={lang}
+        />
+      )}
+    </>
+  );
 }
+
+
 

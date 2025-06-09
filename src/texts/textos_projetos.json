@@ -1,0 +1,88 @@
+{
+  "autocar": {
+    "pt": {
+      "home": {
+        "i": "página inicial do projeto",
+        "i2": "carro da semana definido em tabela própria no banco de dados definida via frontend e validada partir da datas de entrada, saída e a data atual",
+        "i3": "clique na seta ao lado para visualização da próxima página"
+      },
+      "contatos": {
+        "i1": "página para entrar em contato",
+        "i2": "backend usa protocolo SMTP para enviar emails automatizados com informações do usuário",
+        "i3": "clique na seta ao lado para visualização da próxima página"
+      },
+      "carros": {
+        "i1": "visualização dos carros disponíveis no banco de dados",
+        "i2": "backend pega os dados de acordo com parâmetros estabelecido por usuário (clicar na seta branca a esquerda no preview ao lado) e retorna os elementos correspondentes",
+        "i3": "clique na seta ao lado para visualização da próxima página"
+      },
+      "detalhes carro exemplo": {
+        "i1": "detalhes de Nissan Altima",
+        "i2": "visualização detalhada de carro, neste exemplo, o Nissan Altima. Conta com apresentação definida a partir de seu ID para organização de dados, usuários autenticados (administradores) podem alterar seus dados",
+        "i3": "clique na seta ao lado para visualização da próxima página"
+      },
+      "editar carro exemplo": {
+        "i1": "editar dados de Nissan Altima",
+        "i2": "página protegida (disponível apenas a administradores) para edição de dados, backend faz as alterações necessária e as salva, infelizmente, por limitação do iframe seu uso só pode ser testado no site principal",
+        "i3": "clique na seta ao lado para visualização da próxima página"
+      },
+      "adicionar carro": {
+        "i1": "página inicial do projeto",
+        "i2": "formulário para adição de novos carros, com validações básicas tanto no frontend quanto no backend para segurança, ao fazer o insert na tabela o backend trata de criar uma página respectiva com id e nome do carro para organização, infelizmente, por limitações do iframe só funciona no site principal",
+        "i3": "clique na seta ao lado para visualização da próxima página"
+      },
+      "constante": "para melhor visualização do projeto completo clique <a href='https://autocar-zojn.onrender.com/login recrutador' target='_blank'>aqui</a>",
+      "cardprojeto":{
+        "desc":"site fictício para venda de carros",
+        "skills":["Manipulação de diretórios no servidor","Manipulação e tratamento de imagens no servidor","Rotas protegidas","CRUD de dados","Login e logout seguros","Usuarios adiministradores e clientes"],
+        "stacktech":["Python","Flask","SQLAlchemy","Javascript","Jinjatemplates"]
+      }
+    },
+    "en": {
+      "home": {
+        "i": "project's home page",
+        "i2": "car of the week defined in its own table in the database, configured via frontend and validated based on start date, end date, and the current date",
+        "i3": "click the arrow on the side to view the next page"
+      },
+      "contatos": {
+        "i1": "page to get in touch",
+        "i2": "backend uses SMTP protocol to send automated emails with user information",
+        "i3": "click the arrow on the side to view the next page"
+      },
+      "carros": {
+        "i1": "view of the cars available in the database",
+        "i2": "backend retrieves data based on parameters set by the user (click the white arrow on the left in the preview beside) and returns the matching elements",
+        "i3": "click the arrow on the side to view the next page"
+      },
+      "detalhes carro exemplo": {
+        "i1": "Nissan Altima details",
+        "i2": "detailed car view, in this case, the Nissan Altima. It is displayed based on its ID for organized data; authenticated users (admins) can edit its data",
+        "i3": "click the arrow on the side to view the next page"
+      },
+      "editar carro exemplo": {
+        "i1": "edit Nissan Altima data",
+        "i2": "protected page (available to admins only) for editing data, backend performs and saves the necessary changes; unfortunately, due to iframe limitations, this feature can only be tested on the main site",
+        "i3": "click the arrow on the side to view the next page"
+      },
+      "adicionar carro": {
+        "i1": "project's home page",
+        "i2": "form to add new cars, with basic validations on both frontend and backend for security. Upon insert, the backend creates a respective page with the car’s ID and name for organization. Unfortunately, due to iframe limitations, it only works on the main site",
+        "i3": "click the arrow on the side to view the next page"
+      },
+      "constante": "for a better view of the complete project click <a href='https://autocar-zojn.onrender.com/login recrutador' target='_blank'>here</a>",
+      "cardprojeto": {
+        "desc": "fictional website for car sales",
+        "skills": [
+          "Directory handling on the server",
+          "Image processing and handling on the server",
+          "Protected routes",
+          "Data CRUD",
+          "Secure login and logout",
+          "Admin and client users"
+        ],
+        "stacktech": ["Python", "Flask", "SQLAlchemy", "JavaScript", "Jinja templates"]
+      }
+    }
+
+  }
+}

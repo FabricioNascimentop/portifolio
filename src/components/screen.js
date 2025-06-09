@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
 import { useEffect, useRef, useState } from "react";
-import { SvgFechar,LoadingSvg } from '../svgs';
+import { SvgFechar,LoadingSvg } from './svgs';
 import { Palette, Settings } from 'lucide-react';
 
 
-import textos from '../../textos.json'
+import textos from '../texts/textos.json'
 import { useRouter } from 'next/navigation';
 
 export default function Screen({state, lang}) {
@@ -73,5 +73,4 @@ function ChooseOS({ onToggle, lang }) {
     </motion.div>
   );
 }
-
 
