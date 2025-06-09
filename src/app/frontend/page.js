@@ -21,7 +21,7 @@ export default function Frontend() {
 
   const textos = ["React", "Next.js", "JavaScript", lang === "en" ? "Animations" : "Animações", "CSS"];
   const numCubes = textos.length;
-  const colors = ["cyan", "hotpink"];
+  const colors = ["cyan", "hotpink","midnightblue","springgreen","rebeccapurple"];
   const radius = 12;
   const angleRefs = useRef(new Array(numCubes).fill(0));
 
