@@ -1,111 +1,73 @@
 "use client";
-import {Text as DreiText, Stars } from "@react-three/drei";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useRef, useState, useEffect } from "react";
-import { ArrowRight, ArrowLeft, Undo2} from "lucide-react"
-import { useRouter } from "next/navigation";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Text as DreiText, Stars } from "@react-three/drei";
+import { ArrowRight, ArrowLeft, Undo2 } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
 import * as THREE from "three";
 
+import textos_frontend from "../../texts/textos_frontend.json";
+import { BostaoIdioma } from "@/components/botoes";
 import "../../styles/frontend.css";
 
-const habilidades = {
-  "React": [
-    "Desenvolvimento de componentes reutilizáveis com hooks personalizados",
-    "Gerenciamento de estado com Context API e Redux",
-    "Otimização de performance com memoização e lazy loading",
-    "Boas práticas com TypeScript e ESLint"
-  ],
-  "Next.js": [
-    "Renderização híbrida (SSR, SSG e ISR)",
-    "API Routes e middlewares para lógica backend integrada",
-    "Autenticação segura com NextAuth",
-    "Incremental Static Regeneration (ISR) aplicado em projetos reais"
-  ],
-  "JavaScript": [
-    "Programação assíncrona (Promises, async/await, fetch)",
-    "Manipulação avançada de arrays e objetos",
-    "Design Patterns aplicados no frontend",
-    "Integração com APIs REST e WebSockets"
-  ],
-  "Animações": [
-    "Animações fluidas com Framer Motion e GSAP",
-    "Transições entre páginas e microinterações",
-    "Controle baseado em scroll e viewport",
-    "Aplicações interativas com Three.js"
-  ],
-  "CSS": [
-    "Design responsivo com Tailwind CSS",
-    "Animações CSS3 e transições customizadas",
-    "Utilização de pré-processadores como SASS",
-    "Acessibilidade (WCAG) e boas práticas de UI/UX"
-  ]
-};
-
-
 export default function Frontend() {
-  let lang = "pt";
+  const params = useSearchParams();
+  const router = useRouter();
 
-  const router = useRouter()
-
+  const initialState = params.get("lang") || "pt";
+  const [lang, setLang] = useState(initialState);
   const [rotationAngle, setRotationAngle] = useState(0);
   const [bloco, setBloco] = useState(0);
 
-  const texts = ["React", "Next.js", "JavaScript", "Animações", "CSS"];
+  const textos = ["React", "Next.js", "JavaScript", lang === "en" ? "Animations" : "Animações", "CSS"];
+  const numCubes = textos.length;
   const colors = ["cyan", "hotpink"];
-  const numCubes = texts.length;
-
   const radius = 12;
   const angleRefs = useRef(new Array(numCubes).fill(0));
 
   const handleClick = (op) => {
     const delta = (2 * Math.PI) / numCubes;
-    if (op == 'soma'){
-      setRotationAngle((prev) => prev + delta);
-    }
-    if (op == 'sub'){
-      setRotationAngle((prev) => prev - delta);
-    }
+    setRotationAngle((prev) => prev + (op === "soma" ? delta : -delta));
   };
 
   return (
     <>
-    <div className="frontend-container"> 
+      <div className="frontend-container">
         <div className="displayFrontend">
-          <h2>{texts[bloco]}</h2>
-          <div className="skills-list"> 
-            {habilidades[texts[bloco]]?.map((skill, index) => (
-              <p key={index}>{skill}</p> 
+          <h2>{textos[bloco]}</h2>
+          <div className="skills-list">
+            {(textos_frontend[textos[bloco]?.replace("Animations", "Animações")]?.[lang] || []).map((skill, i) => (
+              <p key={i}>{skill}</p>
             ))}
           </div>
         </div>
 
         <div className="setinhas">
           <div className="esq">
-            <ArrowLeft onClick={() => handleClick('sub')} className="arrow-icon" />
+            <ArrowLeft onClick={() => handleClick("sub")} className="arrow-icon" />
           </div>
-          <div className="meio" onClick={() => {router.push('/')}}>
-              <Undo2 color="white" className="voltar"/>
-              voltar
+          <div className="meio" onClick={() => router.push("/")}>
+            <Undo2 color="white" className="voltar" />
+            {lang == 'pt' ? 'Voltar' : 'Go Back'}
           </div>
           <div className="dir">
-            <ArrowRight onClick={() => handleClick('soma')} className="arrow-icon" />
+            <ArrowRight onClick={() => handleClick("soma")} className="arrow-icon" />
           </div>
         </div>
 
         <Canvas
-          style={{ backgroundColor: "black", height: "45vw", width: "70%", borderRadius: "15px" }} // Adiciona border-radius ao canvas
+          style={{ backgroundColor: "black", height: "45vw", width: "70%", borderRadius: "15px" }}
           camera={{ position: [5, 0, 15] }}
         >
+          <ambientLight intensity={0.3} />
           <directionalLight position={[8, 0, 0]} intensity={1} />
           <directionalLight position={[-8, 0, 0]} intensity={1} />
           <directionalLight position={[0, 0, 16]} intensity={1} />
-          <ambientLight intensity={0.3} />
 
           <Stars />
+          <Planet position={[0, 0, 0]} size={4} color="gray" lang={lang} />
 
-          <Planet position={[0, 0, 0]} size={4} color={"gray"} lang={lang} />
-
-          {texts.map((text, i) => (
+          {textos.map((text, i) => (
             <Cube
               key={i}
               index={i}
@@ -122,10 +84,13 @@ export default function Frontend() {
           <SyncBloco angleRefs={angleRefs} radius={radius} setBloco={setBloco} />
         </Canvas>
       </div>
+
+      <BostaoIdioma onToggle={setLang} initialState={initialState} />
     </>
   );
 }
-function Cube({index,total,rotationAngle,onClick,size,color,texto,angleRefs,radius}) {
+
+function Cube({ index, total, rotationAngle, size, color, texto, angleRefs, radius }) {
   const ref = useRef();
   const currentAngleRef = useRef(0);
 
@@ -133,28 +98,22 @@ function Cube({index,total,rotationAngle,onClick,size,color,texto,angleRefs,radi
     const baseAngle = (index / total) * 2 * Math.PI;
     const targetAngle = baseAngle + rotationAngle;
 
-    currentAngleRef.current = THREE.MathUtils.lerp(
-      currentAngleRef.current,
-      targetAngle,
-      0.1
-    );
+    currentAngleRef.current = THREE.MathUtils.lerp(currentAngleRef.current, targetAngle, 0.1);
 
     const angle = currentAngleRef.current;
     angleRefs.current[index] = angle;
 
     ref.current.position.x = Math.cos(angle) * radius;
     ref.current.position.z = Math.sin(angle) * radius;
-
     ref.current.lookAt(0, 0, 0);
   });
 
   return (
     <group ref={ref}>
-      <mesh onClick={onClick}>
+      <mesh>
         <boxGeometry args={size} />
         <meshStandardMaterial color={color} />
       </mesh>
-
       <DreiText
         position={[0, 0, -0.75]}
         fontSize={0.5}
@@ -172,12 +131,11 @@ function Cube({index,total,rotationAngle,onClick,size,color,texto,angleRefs,radi
 }
 
 function Planet({ position, size, color, lang }) {
-  const textScreen =
-    lang === "pt" ? "Minhas Habilidades Frontend" : "My Frontend Skills";
-
   const ref = useRef();
   const refGroup = useRef();
   const camera = useThree((state) => state.camera);
+
+  const text = lang === "pt" ? "Minhas Habilidades Frontend" : "My Frontend Skills";
 
   useFrame(({ clock }) => {
     ref.current.rotation.y = clock.elapsedTime * 0.5;
@@ -191,7 +149,6 @@ function Planet({ position, size, color, lang }) {
         <icosahedronGeometry args={[size, 1]} />
         <meshStandardMaterial color={color} wireframe />
       </mesh>
-
       <DreiText
         position={[0, 5, 0]}
         color="white"
@@ -200,7 +157,7 @@ function Planet({ position, size, color, lang }) {
         outlineWidth={0.1}
         outlineColor="black"
       >
-        {textScreen}
+        {text}
       </DreiText>
     </group>
   );

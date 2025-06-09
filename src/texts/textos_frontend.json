@@ -1,0 +1,72 @@
+{
+  "React": {
+    "pt": [
+      "Desenvolvimento de componentes reutilizáveis com hooks personalizados",
+      "Gerenciamento de estado com Context API e Redux",
+      "Otimização de performance com memoização e lazy loading",
+      "Boas práticas com TypeScript e ESLint"
+    ],
+    "en": [
+      "Reusable component development with custom hooks",
+      "State management with Context API and Redux",
+      "Performance optimization with memoization and lazy loading",
+      "Best practices with TypeScript and ESLint"
+    ]
+  },
+  "Next.js": {
+    "pt": [
+      "Renderização híbrida (SSR, SSG e ISR)",
+      "API Routes e middlewares para lógica backend integrada",
+      "Autenticação segura com NextAuth",
+      "Incremental Static Regeneration (ISR) aplicado em projetos reais"
+    ],
+    "en": [
+      "Hybrid rendering (SSR, SSG, and ISR)",
+      "API Routes and middlewares for integrated backend logic",
+      "Secure authentication with NextAuth",
+      "Incremental Static Regeneration (ISR) used in real projects"
+    ]
+  },
+  "JavaScript": {
+    "pt": [
+      "Programação assíncrona (Promises, async/await, fetch)",
+      "Manipulação avançada de arrays e objetos",
+      "Design Patterns aplicados no frontend",
+      "Integração com APIs REST e WebSockets"
+    ],
+    "en": [
+      "Asynchronous programming (Promises, async/await, fetch)",
+      "Advanced array and object manipulation",
+      "Design Patterns applied to frontend",
+      "Integration with REST APIs and WebSockets"
+    ]
+  },
+  "Animações": {
+    "pt": [
+      "Animações fluidas com Framer Motion e GSAP",
+      "Transições entre páginas e microinterações",
+      "Controle baseado em scroll e viewport",
+      "Aplicações interativas com Three.js"
+    ],
+    "en": [
+      "Smooth animations with Framer Motion and GSAP",
+      "Page transitions and microinteractions",
+      "Scroll and viewport-based control",
+      "Interactive applications with Three.js"
+    ]
+  },
+  "CSS": {
+    "pt": [
+      "Design responsivo com Tailwind CSS",
+      "Animações CSS3 e transições customizadas",
+      "Utilização de pré-processadores como SASS",
+      "Acessibilidade (WCAG) e boas práticas de UI/UX"
+    ],
+    "en": [
+      "Responsive design with Tailwind CSS",
+      "CSS3 animations and custom transitions",
+      "Use of preprocessors like SASS",
+      "Accessibility (WCAG) and UI/UX best practices"
+    ]
+  }
+}
