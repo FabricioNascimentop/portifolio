@@ -76,6 +76,19 @@ div.habilidades > h2{
 .loading_text{
     font-size: 25px;
 }
+.outro-loading-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: -200px;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    border-radius: 8px;
+    z-index: 2;
+}
 .telaOff:hover{
     border: red solid 2px;
 }
@@ -84,25 +97,26 @@ div.habilidades > h2{
     top: -47px;
     left: -114px;
     z-index: 1;
-}
-.ChooseOsContainer{
     height: 600px;
     width: 900px;
     border-radius: 5px;
     background-color: black;
 
 }
-.ChooseOsContainer svg.fechar_svg{
-    color: white;
-    position: absolute;
-    top: 0px;
-    right: 0px;
-    padding: 5px;
+div.fechamento{
+   position: relative;
+    top: -585px;
+    left: 838px;
+    width: 50px;
+    z-index: 3;
 }
-.ChooseOsContainer:hover svg{
+.telaContent svg.fechar_svg{
+    color: white;
+}
+.telaContent:hover svg{
     cursor: pointer;
 }
-.ChooseOsContainer h2{
+.telaContent h2{
     font-size: 2.5rem;              
     font-weight: 800;              
     color: #fff;                 
@@ -116,12 +130,11 @@ div.habilidades > h2{
     width: 100%;
     top: calc(50% - 100px);
     justify-content: center;
-    gap: 45px
-
+    gap: 45px;
+    height: inherit;
 }
 
 
-/* ------------- ESTILO DOS CARDS (BACKEND / FRONTEND) ------------- */
 .option-card {
   background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%); 
   border-radius: 1.25rem;        
@@ -133,6 +146,7 @@ div.habilidades > h2{
   display: flex;
   flex-direction: column;
   align-items: center;
+  height: 125px;
   transition:
     box-shadow 0.3s ease,
     transform 0.3s ease,

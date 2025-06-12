@@ -18,7 +18,7 @@ export default function Sobre({lang}){
 
                 <h2>{textos[lang].h2[1]}</h2>
 
-                
+                {/* Simplesmente magia abaixo */}
                 <Computador lang={lang}/>
 
             </div>

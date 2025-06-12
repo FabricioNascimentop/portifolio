@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import '../../styles/backend.css';
 import { BostaoIdioma } from '@/components/botoes';
 import textos_backend from '../../texts/textos_backend.json';
+import { SvgJavaScript, SvgPython } from '@/components/svgs';
 
 export default function Backend() {
   const params = useSearchParams();
@@ -21,6 +22,7 @@ export default function Backend() {
   useEffect(() => {
     setSelectedProject(null)
   },[lang])
+
 
   return (
     <>
@@ -77,7 +79,7 @@ export default function Backend() {
                         setSelectedProject({ name: projectName, ...codeProjects[projectName] })
                       }
                     >
-                      <FileCode size={64} color="#4b5563" />
+                      {selectedCodeLang == 'Python' ? <SvgPython/> : <SvgJavaScript/>}
                       <div className='folder_text'>
                         <span>{projectName}</span>
                         <span className='stack'>
