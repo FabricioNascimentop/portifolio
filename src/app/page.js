@@ -26,6 +26,7 @@ import SiteLogin from "@/components/projetosFolder/sitelogin"
     <Projetos lang={lang}>
 
       <AutoCar lang={lang}/>
+      <SiteLogin lang={lang}/>
 
     </Projetos>
 

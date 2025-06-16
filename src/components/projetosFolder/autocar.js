@@ -1,8 +1,7 @@
-import { act, useMemo, useState } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import { Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import {CircleX} from 'lucide-react'
 
 
 import textos_projetos from '../../texts/textos_projetos.json'
@@ -122,6 +121,6 @@ function AutoCarCard({lang, onClick}){
                   ))}
                 </ul>
             </div>
-          </div>
+      </div>
   )
 }
