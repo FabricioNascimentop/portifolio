@@ -23,12 +23,9 @@ import SiteLogin from "@/components/projetosFolder/sitelogin"
     {/* página Sobre que contem pc, explicado em detalhes ao clicar */}
     <Sobre lang={lang}/>
 
-    <Projetos lang={lang}>
 
-      <AutoCar lang={lang}/>
-      <SiteLogin lang={lang}/>
 
-    </Projetos>
+    
 
     <Contatos lang={lang}/>
 

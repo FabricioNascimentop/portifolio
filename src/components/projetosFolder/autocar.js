@@ -16,13 +16,8 @@ import IframeLoader from '../iframeLoader';
 
 export default function AutoCar({lang}) {
 
-  const [active, setActive] = useState(false)
-
-
   return (
-    <>
-    {active ? <AutoCarView lang={lang}/> : <AutoCarCard lang={lang} onClick={() => {setActive(true)}}/>}
-    </>
+    <AutoCarView lang={lang}/>
   );
 }
 

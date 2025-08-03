@@ -62,3 +62,24 @@ export function BostaoLigar({item, setItem}){
     );
   };
   
+export function BostaoEnviarParecidoComoWpp({onClick}) {
+  return (
+    <button
+      type="button"
+      onMouseOver={(e) => e.currentTarget.style.backgroundColor = "#20b058"}
+      onMouseOut={(e) => e.currentTarget.style.backgroundColor = "#25D366"}
+      onClick={onClick}
+      className="botao-whatsapp"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="white"
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+      >
+        <path d="M2 21l21-9L2 3v7l15 2-15 2v7z" />
+      </svg>
+    </button>
+  );
+}

@@ -9,12 +9,11 @@ h3{
 }
 section.projetos{
     display: flex;
-    height: 900px;
 }
 .AutoCar{
     width: 90%;
     height: 550px;
-    margin: auto;
+    margin: 75px auto;
 }
 .AutoCar > h3{
     text-align: center;
@@ -84,7 +83,14 @@ iframe {
     height: 100%;
     object-fit: cover;
   }
-  
+  .swiper-button-prev{
+    left: var(--swiper-navigation-sides-offset, 0px) !important;
+    right: auto;
+  }
+  .swiper-button-next{
+    right: var(--swiper-navigation-sides-offset, 0px) !important;
+    left: auto;
+  }
   .swiper-pagination-bullet {
     width: 20px;
     height: 20px;
@@ -100,6 +106,7 @@ iframe {
     color: #fff;
     background: #007aff;
   }
+  
 
 .fechar svg{
   position: relative;
@@ -117,6 +124,7 @@ iframe {
   width: 100%;
   display: flex;
   justify-content: space-evenly;
+  flex-direction: column;
 
 }
 .CardProject {
