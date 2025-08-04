@@ -36,7 +36,7 @@ export default function Contatos({lang}){
                         ))}
                     </div>
                 <div style={{display: "flex"}}>
-                    <textarea type="text" placeholder="Digite sua mensagem aqui" className='msg' ref={ref}/>
+                    <textarea type="text" placeholder={"Digite sua mensagem aqui"} className="msg" ref={ref}/>
                     <BostaoEnviarParecidoComoWpp onClick={handClick}/>
                 </div>
             </div>

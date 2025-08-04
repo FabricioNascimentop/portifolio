@@ -1,7 +1,5 @@
 "use client";
 
-import React, { useState } from "react";
-
 import textos from '../texts/textos.json'
 
 import '../styles/projetos.css'

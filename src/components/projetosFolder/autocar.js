@@ -49,6 +49,13 @@ function AutoCarPages({page, lang}){
       '/editar/Nissan Altima?id=1': 'editar carro exemplo',
     };
   const sic = pageMap[page] || page.replace("/^\\//", '');
+  
+  const labels = {
+    pt: { descTittle: 'Descrição:', skillsTittle: 'Habilidades demonstradas:', stacktechTittle:'Tecnologias utilizadas:' },
+    en: { descTittle: 'Description:', skillsTittle: 'Skills demonstrated:', stacktechTittle:'Technologies used:' },
+  };
+  const { descTittle, skillsTittle, stacktechTittle } = labels[lang] || labels.pt
+   
 
   return(
         <div className='sliderViewer'>
@@ -71,13 +78,18 @@ function AutoCarPages({page, lang}){
             </div>
               </div>
             <div>
-              <h2 style={{textAlign:'left'}}>Descrição:</h2>
+              <h2 style={{textAlign:'left'}}>{descTittle}</h2>
               <h3>{textos_projetos['autocar'][lang][sic].i2}</h3>
             </div>
             <div>
               <p>{textos_projetos['autocar'][lang][sic].i3}</p>
               <br/>
-              <p>para melhor visualização do projeto completo clique <a href='https://autocar-zojn.onrender.com/login recrutador' target='_blank'>aqui</a></p>
+              <p>
+                {lang === 'pt'
+                  ? <>para melhor visualização do projeto completo clique <a href='https://autocar-zojn.onrender.com/login recrutador' target='_blank'>aqui</a></>
+                  : <>for a better view of the full project, click <a href='https://autocar-zojn.onrender.com/login recrutador' target='_blank'>here</a></>}
+              </p>
+
             </div>
           </div>
 
